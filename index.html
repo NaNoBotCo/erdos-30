@@ -630,7 +630,7 @@ const heroCap=()=>{const m=HR[hi],k=m.length;$('hcap').textContent=`${k} marks o
 const heroFrame=t=>{
   const W=hc.clientWidth,H=hc.clientHeight,el=still?99:(t-ht0)/1000;
   if(!still&&el>11){hi=(hi+1)%HR.length;ht0=t;heroCap();}
-  const m=HR[hi],span=m[m.length-1],pad=Math.max(16,W*.05),base=H-46,top=H*.42,X=v=>pad+v/span*(W-2*pad);
+  const m=HR[hi],span=m[m.length-1],pad=Math.max(16,W*.05),base=H-($('hcap').offsetHeight+14)-22,top=H*.42,X=v=>pad+v/span*(W-2*pad);
   hx.clearRect(0,0,W,H);hx.globalCompositeOperation='source-over';
   for(const s of stars){hx.globalAlpha=.25+.3*(1+Math.sin(el*1.1+s[3]))/2;hx.fillStyle='#d6d9ff';hx.fillRect(s[0],s[1],s[2],s[2])}
   const P=[];for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++)P.push([m[i],m[j]]);P.sort((p,q)=>(p[1]-p[0])-(q[1]-q[0]));
