@@ -130,6 +130,19 @@ h2{font-size:clamp(30px,4.6vw,56px)}
 .alm{grid-template-columns:repeat(6,minmax(0,1fr))}
 .alm button.r{color:#c9ceff}
 .future .alm button.on{background:#f4c21a;color:#1a1405;border-color:#f4c21a}
+.tri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:start;margin-top:18px}
+.fig.sq{min-height:0;aspect-ratio:1}
+.tk{text-align:center;font-size:16px;margin:6px 0 0}
+#cA text,#cB text{font-size:12px;fill:var(--mute)}
+.ct{border-collapse:collapse;width:100%;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.ct th,.ct td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+.ct th:first-child,.ct td:first-child{text-align:left}
+.ct td.on{background:var(--blue);color:var(--bg);font-weight:700}
+.sums div{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.sums div:last-child{border:0}
+.sums b{font:600 24px/1.1 Spectral,Georgia,serif}
+.sums .eq{font:600 clamp(18px,2.2vw,24px)/1.2 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.tri{grid-template-columns:repeat(2,minmax(0,1fr))}.tri>div:last-child{grid-column:1/-1}}
 @media(max-width:820px){.two,.doors,.uses,.toys{grid-template-columns:minmax(0,1fr)}.alm{grid-template-columns:repeat(3,minmax(0,1fr))}.post{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -247,9 +260,36 @@ h2{font-size:clamp(30px,4.6vw,56px)}
 </div>
 </section>
 
+<section class="band" style="background:var(--panel)" aria-labelledby="t-tri">
+<div class="wrap">
+<p class="kick">05 · Triples</p>
+<h2 id="t-tri">Same pairs, different triples</h2>
+<p>Two five-mark rulers on a circle of 24 sites, both from Bose's recipe with q = 5. Ruler B is ruler A multiplied by 7, wrapping at 24. Every separation between two marks appears once in each, so any count of pairs sees the same thing twice. Slide a window of nine sites around the circle.</p>
+<div class="tri">
+<div><div class="fig sq"><svg id="cA" role="img" aria-label="Ruler A on a 24-site circle with the window"></svg></div><p class="tk"><b>A</b> {1, 10, 14, 15, 17} · <span id="kA"></span></p></div>
+<div><div class="fig sq"><svg id="cB" role="img" aria-label="Ruler B on a 24-site circle with the window"></svg></div><p class="tk"><b>B</b> {2, 7, 9, 22, 23} · <span id="kB"></span></p></div>
+<div>
+<div class="row"><label for="ws0">Window: sites <span id="wv"></span></label></div>
+<input type="range" id="ws0" min="0" max="23" value="10">
+<div class="row" style="margin-top:6px"><button id="wturn">Turn</button><button id="w10">Sites 10–18</button></div>
+<table class="ct" aria-label="Windows by marks inside"><thead><tr><th>Marks inside</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr id="hA"></tr><tr id="hB"></tr></tbody></table>
+<p class="mute" style="font-size:15px;margin:0">Number of the 24 window starts with that many marks inside.</p>
+</div>
+</div>
+<div class="two" style="margin-top:22px">
+<div>
+<p>Triples tell them apart. Over all 24 windows, both rulers have 45 mark occurrences and 33 pair occurrences. A has 14 triple occurrences, B has 8.</p>
+<p>Windows − marks + pairs − triples can only undercount the empty windows (inclusion–exclusion, cut off after triples). For B it gives exactly the four empty windows found. For A it goes negative and certifies nothing; the direct check finds none. Cut the circle to 15 straight sites: all five of B's marks fit inside, while at most four of A's do.</p>
+<p class="mute" style="font-size:15px">This is information beyond pairs, the kind “Bend the ceiling” above says a new ceiling needs. Example and counts: Ariel Williams, December 2026; recomputed live on this page.</p>
+</div>
+<div class="panel sums" id="sums"></div>
+</div>
+</div>
+</section>
+
 <section class="band future" aria-labelledby="t-fut">
 <div class="wrap">
-<p class="kick">05 · Future</p><h2 id="t-fut">Postcards from a solved future</h2>
+<p class="kick">06 · Future</p><h2 id="t-fut">Postcards from a solved future</h2>
 <p class="lede" style="color:#e8e8ff">The first four postcards are reported news, claims flagged. The rest is fiction, and so is each toy's "Solved future" line. The problems falling are getting older: an 80-year-old conjecture in May, a 167-year-old one in November. In this telling Problem 30 goes before New Year, and the ages climb.</p>
 <div class="card" style="margin:22px 0 6px"><h3 class="ch">Years each problem stood open when it fell</h3><div class="fig" style="min-height:330px"><svg id="ages" role="img" aria-label="Age of each problem at the date it fell, reported and fiction, on a log scale"></svg></div><p class="mute" style="font-size:15px;margin:0">Blue dots: reported. Gold rings: fiction. Gold diamonds: events with no problem attached. Tap any of them to read its postcard.</p></div>
 <div class="alm" id="alm" role="tablist" aria-label="Year"></div>
@@ -305,7 +345,7 @@ h2{font-size:clamp(30px,4.6vw,56px)}
 
 <footer class="band">
 <div class="wrap src">
-<p class="kick">06 · Sources</p><h2 style="font-size:28px">Sources</h2>
+<p class="kick">07 · Sources</p><h2 style="font-size:28px">Sources</h2>
 <ul>
 <li><a href="https://www.erdosproblems.com/30">erdosproblems.com, Problem 30</a> and its <a href="https://www.erdosproblems.com/forum/thread/30">discussion thread</a></li>
 <li>Hou and Zhao, <a href="https://arxiv.org/abs/2607.01169">An improved upper bound for finite Sidon sets via vector-valued smoothing</a>, 2026: 0.94349</li>
@@ -553,6 +593,34 @@ const drawSky=()=>{
 const setA=(a,id)=>{arr=a;['aG','aE','aR'].forEach(k=>$(k).classList.toggle('on',k===id));drawSky()};
 $('aG').addEventListener('click',()=>setA(AG,'aG'));$('aE').addEventListener('click',()=>setA(AE,'aE'));$('aR').addEventListener('click',()=>setA(AR,'aR'));
 const ro6=new ResizeObserver(drawSky);ro6.observe(as);
+const CM=24,CW=9,RA=[1,10,14,15,17],RB=RA.map(a=>a*7%CM).sort((a,b)=>a-b);
+let w0=10,wtm=0;
+const inW=(x,s)=>((x-s)%CM+CM)%CM<CW;
+const stats=S=>{const h=[0,0,0,0,0,0];let m1=0,m2=0,m3=0;for(let s=0;s<CM;s++){const k=S.filter(x=>inW(x,s)).length;h[k]++;m1+=k;m2+=k*(k-1)/2;m3+=k*(k-1)*(k-2)/6}return{h,m1,m2,m3,lb:CM-m1+m2-m3}};
+const SA=stats(RA),SB=stats(RB);
+$('sums').innerHTML=[['A',SA],['B',SB]].map(([n,t])=>`<div><b>${n}</b><span class="eq">${CM} − ${t.m1} + ${t.m2} − ${t.m3} = ${String(t.lb).replace("-","−")}<br><span class="mute" style="font:15px Inter,sans-serif">${t.lb>0?'so at least 4 empty windows':'below zero: no information'}</span></span></div>`).join('')+`<div><b></b><span class="mute" style="font-size:15px">windows − marks + pairs − triples</span></div>`;
+const circ=(svg,S,col)=>{
+  const W=svg.clientWidth||300,c=W/2,R=W*.36,ang=i=>(i/CM)*2*Math.PI-Math.PI/2,P=(i,r)=>[c+r*Math.cos(ang(i)),c+r*Math.sin(ang(i))];
+  const a0=ang(w0-.5),a1=ang(w0+CW-.5),r1=R-18,r2=R+18,pt=(a,r)=>`${(c+r*Math.cos(a)).toFixed(1)} ${(c+r*Math.sin(a)).toFixed(1)}`;
+  let s=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  s+=`<path d="M${pt(a0,r1)} L${pt(a0,r2)} A${r2} ${r2} 0 0 1 ${pt(a1,r2)} L${pt(a1,r1)} A${r1} ${r1} 0 0 0 ${pt(a0,r1)}Z" fill="var(--soft)" stroke="${col}" stroke-width="2"/>`;
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const[x1,y1]=P(S[i],R),[x2,y2]=P(S[j],R),both=inW(S[i],w0)&&inW(S[j],w0);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${both?col:'var(--line)'}" stroke-width="${both?2.5:1.2}"/>`}
+  for(let i=0;i<CM;i++){const[x,y]=P(i,R),[tx,ty]=P(i,R+(W<260?30:34)),m=S.includes(i),inn=inW(i,w0);
+    s+=m?`<circle cx="${x}" cy="${y}" r="${W*.03+3}" fill="${inn?col:'var(--bg)'}" stroke="${col}" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="3" fill="var(--mute)"/>`;
+    if(W>=220)s+=`<text x="${tx}" y="${ty+4}" text-anchor="middle">${i}</text>`}
+  const k=S.filter(x=>inW(x,w0)).length;s+=`<text x="${c}" y="${c+12}" text-anchor="middle" style="font:600 ${Math.round(W*.16)}px Spectral,Georgia,serif;fill:var(--ink)">${k}</text>`;
+  svg.innerHTML=s;return k};
+const drawTri=()=>{
+  const kA=circ($('cA'),RA,'var(--blue)'),kB=circ($('cB'),RB,'var(--red)');
+  $('kA').textContent=`${kA} inside`;$('kB').textContent=`${kB} inside`;
+  const end=(w0+CW-1)%CM;$('wv').textContent=`${w0}–${end}${end<w0?' (wraps)':''}`;
+  $('hA').innerHTML='<td>Ruler A</td>'+SA.h.slice(0,5).map((v,i)=>`<td class="${i===kA?'on':''}">${v}</td>`).join('');
+  $('hB').innerHTML='<td>Ruler B</td>'+SB.h.slice(0,5).map((v,i)=>`<td class="${i===kB?'on':''}">${v}</td>`).join('')};
+$('ws0').addEventListener('input',e=>{w0=+e.target.value;drawTri()});
+$('w10').addEventListener('click',()=>{w0=10;$('ws0').value=10;drawTri()});
+$('wturn').addEventListener('click',()=>{if(wtm){clearInterval(wtm);wtm=0;$('wturn').textContent='Turn';return}$('wturn').textContent='Stop';wtm=setInterval(()=>{w0=(w0+1)%CM;$('ws0').value=w0;drawTri()},700)});
+new ResizeObserver(drawTri).observe($('cA'));
+
 const HR=[OPT[6],OPT[8],OPT[10],OPT[12],bose(13),bose(17),bose(23),bose(31)];
 const hc=$('hero'),hx=hc.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let hi=3,ht0=performance.now(),stars=[],hraf=0,hvis=true;
